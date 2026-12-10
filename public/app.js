@@ -136,7 +136,9 @@
           if (d.status === 'success') {
             d.results.forEach(x => (results[x.status] || results.remaining).push(x.email));
           } else {
-            my.forEach(m => results.remaining.push(m));
+            // 被服务端判为 invalid 的条目不能再进 remaining，否则同一条会同时出现在两处
+            const bad = new Set((d.invalid || []).map(x => x.value));
+            my.filter(m => !bad.has(m)).forEach(m => results.remaining.push(m));
           }
           (d.invalid || []).forEach(x => invalidAll.push(x));
         } catch (e) {
