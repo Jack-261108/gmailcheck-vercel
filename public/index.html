@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>谷歌账号检查器 · Serverless</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">G</span>
+    <div>
+      <h1>谷歌账号检查器</h1>
+      <p>Gmail Account Checker · Vercel Serverless</p>
+    </div>
+  </div>
+  <div class="status" id="serverStatus">
+    <span class="dot"></span><span id="statusText">自检中…</span>
+  </div>
+</header>
+
+<div class="banner" id="banner" hidden></div>
+
+<main class="wrap">
+  <section class="panel input-panel">
+    <div class="panel-head">
+      <h2>账号列表</h2>
+      <span class="hint">每行一个，无需密码</span>
+    </div>
+
+    <textarea id="lists" spellcheck="false"
+      placeholder="请在这里粘贴您的账号&#10;one@example.com&#10;another@gmail.com&#10;…"></textarea>
+
+    <div class="row">
+      <label class="file-btn">
+        上传 TXT
+        <input type="file" id="fileInput" accept=".txt,.csv" hidden>
+      </label>
+      <span class="counter"><b id="lineCount">0</b> 行</span>
+      <button class="ghost" id="clearBtn">清空</button>
+    </div>
+
+    <div class="modes">
+      <label><input type="radio" name="mailtype" value="0" checked> 个人模式 @gmail.com</label>
+      <label><input type="radio" name="mailtype" value="1"> 兼容模式 @domain.com</label>
+    </div>
+    <p class="limit-note">Serverless 版只支持 Google 域名（gmail.com / googlemail.com）。域名邮箱请用本地版 <code>replica/app.py</code>，那里有 SMTP 通道。</p>
+
+    <button class="primary" id="startBtn">
+      <span class="spinner" hidden></span><span class="label">开始查号</span>
+    </button>
+    <button class="ghost stop" id="stopBtn" hidden>停止</button>
+
+    <div class="progress" id="progressWrap" hidden>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="meta">
+        <span id="progText">0 / 0</span>
+        <span id="speedText">—</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel result-panel">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-kind="good">正常 <b>0</b></button>
+      <button class="tab" data-kind="verify">验证 <b>0</b></button>
+      <button class="tab" data-kind="unexist">不存在 <b>0</b></button>
+      <button class="tab" data-kind="disabled">禁用 <b>0</b></button>
+      <button class="tab" data-kind="remaining">剩余 <b>0</b></button>
+    </div>
+
+    <div class="result-body">
+      <textarea id="resultBox" readonly spellcheck="false" placeholder="检测结果会显示在这里"></textarea>
+      <div class="result-actions">
+        <button class="ghost" id="copyBtn">复制</button>
+        <button class="ghost" id="exportBtn">导出 TXT</button>
+        <button class="ghost" id="retryBtn" hidden>重试剩余</button>
+      </div>
+    </div>
+
+    <div class="invalid" id="invalidBox" hidden></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
